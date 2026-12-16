@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atualizar tudo — PokPok Battle</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="visual.css">
+    <link rel="stylesheet" href="telas.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e63946">
+    <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+</head>
+
+<body>
+    <header class="topo"><img src="pok_icon.webp" alt=""><h1>PokPok Battle</h1></header>
+    <h3 class="titulo-pagina">Atualizar tudo</h3>
+    <nav id="nav"></nav>
+    <section>
+        <p>Um botão só. Use sempre que mudar alguma coisa no jogo (golpes novos no motor, megas, habilidades…). Ele faz, nesta ordem:</p>
+        <ol id="etapas">
+            <li id="e1">Sincroniza todos os golpes com a PokéAPI (coleção <code>golpes</code>, com o que o motor sabe fazer) <b></b></li>
+            <li id="e2">Refaz, em cada Pokémon do catálogo: lista de golpes, peso, megas (e a habilidade de cada uma), forma de batalha e habilidades que faltarem <b></b></li>
+            <li id="e3">Confere o resultado (Pokémon sem golpe de dano, golpes trocados, habilidades ainda sem efeito) <b></b></li>
+            <li id="e4">Confere as Missões e a Raid com os Pokémon novos (por tipo, Galar, Paradoxo, Pokédex e as aves de Galar na Raid) <b></b></li>
+        </ol>
+        <p><small>Não mexe em nome, tipos, atributos nem nos golpes que você escolheu (só troca os que o motor não faz mais). Demora alguns minutos; se a internet cair é só apertar de novo: ele continua do mesmo jeito e só grava o que mudou.</small></p>
+        <p><button id="go" class="primario">Atualizar tudo</button></p>
+        <pre id="log"></pre>
+    </section>
+    <script type="module" src="atualizar-tudo.js"></script>
+    <script type="module" src="pwa.js"></script>
+</body>
+
+</html>

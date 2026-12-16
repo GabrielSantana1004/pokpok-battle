@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adicionar os Pokémon novos — PokPok Battle</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="visual.css">
+    <link rel="stylesheet" href="telas.css">
+    <link rel="stylesheet" href="tema.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e63946">
+    <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+</head>
+
+<body>
+    <header class="topo"><img src="pok_icon.webp" alt=""><h1>PokPok Battle</h1></header>
+    <h3 class="titulo-pagina">Adicionar os Pokémon novos</h3>
+    <nav id="nav"></nav>
+    <section>
+        <p>Adiciona ao catálogo os <b id="qtd">51</b> Pokémon novos (formas de Alola, Galar, Hisui e Paldea, Rotom, Tauros, Ditto, Paradox e outros), já completos: tipos, atributos, peso, golpes, habilidades, megas e forma de batalha (Zen Mode do Darmanitan, cardume do Wishiwashi).</p>
+        <details><summary>Ver a lista</summary><p id="lista"></p></details>
+        <p><small>Se os golpes novos ainda não estiverem sincronizados, ele sincroniza antes. Quem já está no catálogo é ignorado, então pode apertar de novo sem medo se algo falhar.</small></p>
+        <p><button id="go" class="primario">Adicionar os Pokémon novos</button></p>
+        <pre id="log"></pre>
+    </section>
+    <script type="module" src="adicionar-novos.js"></script>
+    <script type="module" src="pwa.js"></script>
+</body>
+
+</html>

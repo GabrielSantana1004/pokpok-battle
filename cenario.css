@@ -1,0 +1,42 @@
+/* cenário */
+.cenario { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.cenario > * { position: absolute; display: block; animation-delay: var(--t) !important; }
+.cenario .ceu { inset: 0; }
+.campo[data-hora="tarde"] .ceu { background: linear-gradient(rgba(130, 50, 150, .55), rgba(255, 120, 50, .6) 40%, rgba(255, 160, 60, .2) 60%, rgba(90, 30, 60, .2)); }
+.campo[data-hora="noite"] .ceu { background: linear-gradient(rgba(6, 10, 45, .93), rgba(25, 35, 90, .82) 50%, rgba(5, 15, 45, .55)); }
+.estrela { left: var(--x); top: calc(var(--y) * .4); width: 3px; height: 3px; border-radius: 50%; background: #fff; animation: cintila 2.4s infinite; }
+.lua { right: 14%; top: 7%; width: 44px; height: 44px; border-radius: 50%; box-shadow: inset -13px 7px 0 #fff4c2; filter: drop-shadow(0 0 9px #fff0a0); }
+.nuvem { left: 0; top: calc(6% + var(--i) * 9%); width: 70px; height: 18px; border-radius: 99px; background: rgba(255, 255, 255, .8); animation: passa 55s linear infinite; }
+.nuvem::before { content: ""; position: absolute; left: 16px; bottom: 6px; width: 30px; height: 28px; border-radius: 50%; background: inherit; }
+.pinheiro { left: calc(var(--i) * 12% - 2%); bottom: calc(47% - var(--i) * 1px); width: 26px; height: calc(30px + var(--y) * .2); background: #2f7a52; clip-path: polygon(50% 0, 78% 38%, 66% 38%, 100% 100%, 0 100%, 34% 38%, 22% 38%); }
+.campo[data-hora="noite"] .pinheiro { background: #0d2b35; }
+.flor { left: var(--x); bottom: calc(var(--y) * .42); width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 5px 3px 0 -1px #ffe14d, -6px 5px 0 -2px #ff9ec4, 0 9px 0 -1px #2f7d32; }
+.folha { left: 0; top: calc(20% + var(--y) * .6); width: 9px; height: 6px; border-radius: 9px 0; background: #d8f26a; animation: voa calc(9s + var(--i) * 1s) linear infinite; }
+.vagalume { left: var(--x); top: calc(45% + var(--y) * .5); width: 5px; height: 5px; border-radius: 50%; background: #eaff7a; box-shadow: 0 0 9px 3px rgba(230, 255, 110, .7); animation: vaga 6s ease-in-out infinite; }
+@keyframes cintila { 50% { opacity: .2; } }
+@keyframes passa { from { translate: -100px; } to { translate: 100vw; } }
+@keyframes voa { from { translate: -20px 0; rotate: 0deg; } 50% { translate: 50vw 30px; } to { translate: 105vw -10px; rotate: 1080deg; } }
+@keyframes vaga { 25% { translate: 18px -22px; opacity: .3; } 50% { translate: -10px -8px; } 75% { translate: 12px 14px; opacity: .4; } }
+
+/* golpes, entrada e confete */
+.fx-tiro, .fx-onda { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; opacity: 0; }
+.fx-tiro { font-size: 1.5rem; color: var(--cor); filter: drop-shadow(0 0 7px var(--cor)) drop-shadow(0 0 3px var(--cor)); }
+.fx-onda { width: 90px; height: 90px; border-radius: 50%; border: 6px solid var(--cor); background: radial-gradient(#fff, var(--cor) 45%, transparent 70%); }
+.spot.entra { animation: entra .6s cubic-bezier(.2, 1.6, .4, 1); }
+.spot.aura { animation: aura 1s ease; }
+@keyframes entra { from { scale: 0; filter: brightness(8); } 60% { filter: brightness(3) drop-shadow(0 0 20px #fff); } }
+@keyframes aura { 50% { filter: brightness(1.4) drop-shadow(0 0 18px #9ff6ff); scale: 1.08; } }
+.confete { position: fixed; inset: 0; z-index: 99; overflow: hidden; pointer-events: none; }
+.confete .papel { position: absolute; left: var(--x); top: -20px; width: 8px; height: 14px; background: #ffcb05; animation: cai 2.6s calc(var(--i) * 35ms) ease-in both; }
+.papel:nth-child(3n) { background: #e63946 !important; } .papel:nth-child(3n+1) { background: #4d9dff !important; }
+@keyframes cai { to { translate: 30px 105vh; rotate: 900deg; } }
+
+/* botões de golpe com a cor do tipo */
+.em-batalha .acao .golpes-btn button { position: relative; overflow: hidden; border: 2px solid var(--cor);
+    background: linear-gradient(105deg, color-mix(in srgb, var(--cor) 55%, #fff), #fff 75%); box-shadow: 0 4px 0 color-mix(in srgb, var(--cor) 60%, #000); }
+.em-batalha .acao .golpes-btn button:not(:disabled)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, .8) 50%, transparent 60%); translate: -100%; }
+.em-batalha .acao .golpes-btn button:not(:disabled):active::after { translate: 100%; transition: translate .35s; }
+.em-batalha .acao .golpes-btn button:not(:disabled):active { scale: .96; }
+.hud .vida { backdrop-filter: blur(4px); }
+
+@media (prefers-reduced-motion: reduce) { .cenario > *, .spot.entra, .spot.aura, .em-batalha .acao .golpes-btn button::after { animation: none !important; } }
